@@ -15,7 +15,7 @@ html, body {
   height: 100%;
   background-color: black;
   color: white;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans', sans-serif;
   text-align: center;
   overflow-x: hidden;
 }
@@ -29,25 +29,36 @@ h1 {
 
 .uj-evi-szoveg {
   font-size: 18px;
-  margin: 12px auto 25px auto;
-  max-width: 500px;
+  margin: 14px auto 15px auto;
+  max-width: 520px;
   padding: 0 15px;
   line-height: 1.5;
   color: #fff8dc;
 }
 
-.fo-kep {
-  width: 300px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+.khmer-felirat {
+  font-family: 'Noto Sans Khmer', sans-serif;
+  font-size: 24px;
+  color: #ffd700;
+  margin-top: 8px;
+  letter-spacing: 2px;
 }
 
-#Ajka {
-  font-size: 22px;
-  font-weight: bold;
-  margin: 15px 0;
-  letter-spacing: 1px;
+.fo-kep {
+  width: 300px;
+  border-radius: 12px;
+  margin-top: 35px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+#clock {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 56px;
+  font-weight: 300;
+  margin: 10px 0 25px 0;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .snowflake {
@@ -61,12 +72,13 @@ h1 {
   z-index: 40;
 }
 
-.falling-bottle {
+.falling-number {
   position: fixed;
-  top: -120px;
-  width: 50px;
-  height: auto;
-  border-radius: 8px;
+  top: -100px;
+  font-family: 'Noto Sans Khmer', sans-serif;
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 165, 0, 0.9), 2px 2px 4px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   user-select: none;
   z-index: 60;
@@ -101,34 +113,38 @@ h1 {
 <body>
 
 <h1>🎄 Boldog Új Évet! 🥂🎄</h1>
-<p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánunk!</p>
-<p style="font-size: 22px; color: #ffd700; margin-top: 8px; letter-spacing: 2px;">あけましておめでとうございます 🎌</p>
+<p class="uj-evi-szoveg">Egészségben, békében és örömökben gazdag boldog új esztendőt kívánok!</p>
+<p class="khmer-felirat">សួស្តីឆ្នាំថ្មី 🇰🇭</p>
 
-<img class="fo-kep" src="boroshordo.png" alt="Újévi boroshordó">
+<img class="fo-kep" src="amok.jpg" alt="Kambodzsai amok">
 
-<div id="Ajka">--:--:--</div>
+<div id="clock">--:--:--</div>
 
 <button id="sparkleButton">Gyújtsd meg a csillagszórót ✨</button>
 <canvas id="sparkleCanvas"></canvas>
 
 <script>
-function ajkaClock() {
-  const date = new Date(); 
-  let hours = date.getHours();
-  let minutes = date.getMinutes();
-  let seconds = date.getSeconds();
+function colorClock() {
+  const now = new Date();
+  const parisTime = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Paris" }));
+
+  let hours = parisTime.getHours();
+  let minutes = parisTime.getMinutes();
+  let seconds = parisTime.getSeconds();
 
   if (hours < 10) hours = '0' + hours;
   if (minutes < 10) minutes = '0' + minutes;
   if (seconds < 10) seconds = '0' + seconds;
 
-  const ajka = 'Nyárád ' + hours + ':' + minutes + ':' + seconds;
-  document.body.style.background = '#' + hours + minutes + seconds;
-  document.getElementById('Ajka').innerHTML = ajka;
+  const clockFace = hours + ':' + minutes + ':' + seconds;
+  const hexColor = '#' + hours + minutes + seconds;
 
-  setTimeout(ajkaClock, 1000);
+  document.getElementById('clock').innerHTML = clockFace;
+  document.body.style.background = hexColor;
+
+  setTimeout(colorClock, 1000);
 }
-ajkaClock();
+colorClock();
 
 function createSnowflake() {
   const snowflake = document.createElement("div");
@@ -157,14 +173,16 @@ function createSnowflake() {
 }
 setInterval(createSnowflake, 220);
 
-function createMatuaBottle() {
-  const bottle = document.createElement("img");
-  bottle.src = "matua.png";
-  bottle.classList.add("falling-bottle");
+const khmerNumbers = ["១", "២", "៣", "៤", "៥", "៦", "៧", "៨", "៩", "១០"];
 
-  bottle.style.left = Math.random() * Math.max(50, window.innerWidth - 60) + "px";
-  bottle.style.width = (40 + Math.random() * 25) + "px";
-  document.body.appendChild(bottle);
+function createKhmerNumber() {
+  const numEl = document.createElement("div");
+  numEl.classList.add("falling-number");
+  numEl.textContent = khmerNumbers[Math.floor(Math.random() * khmerNumbers.length)];
+
+  numEl.style.left = Math.random() * Math.max(50, window.innerWidth - 80) + "px";
+  numEl.style.fontSize = (38 + Math.random() * 18) + "px";
+  document.body.appendChild(numEl);
 
   const fallDuration = 5000 + Math.random() * 4000;
   const spinDirection = Math.random() < 0.5 ? 1 : -1;
@@ -173,24 +191,24 @@ function createMatuaBottle() {
   function fall() {
     const elapsed = Date.now() - start;
     const progress = elapsed / fallDuration;
-    bottle.style.top = (-120 + progress * (window.innerHeight + 240)) + "px";
+    numEl.style.top = (-100 + progress * (window.innerHeight + 220)) + "px";
     const sway = Math.sin(progress * 4) * 25;
-    const rotate = progress * 360 * spinDirection;
-    bottle.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
+    const rotate = progress * 180 * spinDirection;
+    numEl.style.transform = `translateX(${sway}px) rotate(${rotate}deg)`;
 
     if (progress < 1) {
       requestAnimationFrame(fall);
     } else {
-      bottle.remove();
+      numEl.remove();
     }
   }
   fall();
 }
 
-createMatuaBottle();
-setTimeout(createMatuaBottle, 500);
-setTimeout(createMatuaBottle, 1000);
-setInterval(createMatuaBottle, 1500);
+createKhmerNumber();
+setTimeout(createKhmerNumber, 500);
+setTimeout(createKhmerNumber, 1000);
+setInterval(createKhmerNumber, 1300);
 
 function createLights() {
   const lightsContainer = document.createElement("div");
@@ -344,8 +362,4 @@ createLights();
 
   requestAnimationFrame(frame);
 })();
-</script>
-
-</body>
-</html>
 
